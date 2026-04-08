@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>كلمات متقاطعة - البيئة</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  direction: rtl;
+  background: #f0f8f5;
+}
+
+h1 {
+  color: green;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(5, 60px);
+  justify-content: center;
+  margin: 20px;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  text-align: center;
+  border: 1px solid #333;
+}
+
+.black {
+  background: #333;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.clues {
+  max-width: 400px;
+  margin: auto;
+  text-align: right;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌱 كلمات متقاطعة - البيئة</h1>
+
+<div id="grid"></div>
+
+<button onclick="checkAnswers()">تحقق</button>
+
+<div class="clues">
+<h3>➡️ أفقي</h3>
+<p>1. نبات كبير يعطي الأكسجين</p>
+<p>2. سائل ضروري للحياة</p>
+<p>3. ضرر يصيب البيئة</p>
+
+<h3>⬇️ عمودي</h3>
+<p>1. ما نتنفسه</p>
+<p>2. كوكب نعيش عليه</p>
+</div>
+
+<script>
+let solution = [
+  ["ش","ج","ر","ة","#"],
+  ["م","ا","ء","#","أ"],
+  ["ت","ل","و","ث","ر"],
+  ["#","ه","و","ا","ض"],
+  ["#","#","#","#",""]
+];
+
+let grid = document.getElementById("grid");
+
+// إنشاء الشبكة
+solution.forEach((row, i) => {
+  row.forEach((cell, j) => {
+    let input = document.createElement("input");
+
+    input.maxLength = 1;
+    input.className = cell === "#" ? "cell black" : "cell";
+    input.dataset.row = i;
+    input.dataset.col = j;
+
+    if(cell === "#") input.disabled = true;
+
+    grid.appendChild(input);
+  });
+});
+
+// التحقق من الإجابات
+function checkAnswers() {
+  let inputs = document.querySelectorAll("input");
+  let correct = true;
+
+  inputs.forEach(input => {
+    let r = input.dataset.row;
+    let c = input.dataset.col;
+
+    if(solution[r][c] !== "#" && input.value !== solution[r][c]) {
+      correct = false;
+    }
+  });
+
+  if(correct) {
+    alert("🎉 رائع! كل الإجابات صحيحة");
+  } else {
+    alert("❌ حاول مرة أخرى");
+  }
+}
+</script>
+
+</body>
+</html>
